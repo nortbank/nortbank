@@ -18,13 +18,6 @@ coverage.xml
 *.log
 .git
 .mypy_cache
-instance/
-*.db
-.env
-.DS_Store
-.vscode/
-.idea/
-temp_*.py
 .pytest_cache
 .hypothesis
 instance/*.db
