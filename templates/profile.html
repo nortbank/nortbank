@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - NortBank{% endblock %}
+
+{% block content %}
+<div class="section-card profile-card">
+    <div class="section-header">
+        <h2>Profile</h2>
+        <p>Update your profile details and password.</p>
+    </div>
+    <form method="post">
+        {{ form.hidden_tag() }}
+        <div class="form-grid">
+            <div class="form-group">
+                {{ form.full_name.label }}
+                {{ form.full_name(class_='form-control') }}
+            </div>
+            <div class="form-group">
+                {{ form.password.label }}
+                {{ form.password(class_='form-control') }}
+            </div>
+            <div class="form-group">
+                {{ form.confirm_password.label }}
+                {{ form.confirm_password(class_='form-control') }}
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">{{ form.submit.label.text }}</button>
+    </form>
+</div>
+{% endblock %}

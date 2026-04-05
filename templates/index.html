@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Home - NortBank{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Welcome to NortBank</h1>
+    <p>Your simple manual saving system.</p>
+    <div class="hero-actions">
+        <a href="{{ url_for('register') }}" class="btn btn-primary">Get Started</a>
+        <a href="{{ url_for('login') }}" class="btn btn-secondary">Login</a>
+    </div>
+</div>
+<div class="features">
+    <div class="feature-card">
+        <h3>Easy Deposits</h3>
+        <p>Scan QRIS and submit deposit requests. Admin verifies manually.</p>
+    </div>
+    <div class="feature-card">
+        <h3>Secure Withdrawals</h3>
+        <p>Request withdrawals with details. Admin processes transfers.</p>
+    </div>
+    <div class="feature-card">
+        <h3>Transaction History</h3>
+        <p>Track all your deposits and withdrawals.</p>
+    </div>
+</div>
+{% endblock %}

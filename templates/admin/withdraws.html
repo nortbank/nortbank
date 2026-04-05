@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Withdraws - NortBank{% endblock %}
+
+{% block content %}
+<h2>Withdraw Requests</h2>
+{% if withdraws %}
+<table class="transaction-table">
+    <thead>
+        <tr>
+            <th>User</th>
+            <th>Amount</th>
+            <th>Destination Info</th>
+            <th>Note</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for wd in withdraws %}
+        <tr>
+            <td>{{ wd.username }}</td>
+            <td>Rp {{ "%.2f"|format(wd.amount) }}</td>
+            <td>{{ wd.destination_info }}</td>
+            <td>{{ wd.note or '-' }}</td>
+            <td class="status-{{ wd.status }}">{{ wd.status.title() }}</td>
+            <td>{{ wd.created_at }}</td>
+            <td>
+                {% if wd.status == 'pending' %}
+                <a href="{{ url_for('approve_withdraw_route', trans_id=wd.id) }}" class="btn btn-success">Approve</a>
+                <a href="{{ url_for('reject_withdraw_route', trans_id=wd.id) }}" class="btn btn-danger">Reject</a>
+                {% else %}
+                -
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No withdraw requests.</p>
+{% endif %}
+{% endblock %}

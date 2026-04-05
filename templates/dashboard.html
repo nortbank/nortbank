@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - NortBank{% endblock %}
+
+{% block content %}
+<h2>Welcome, {{ user.full_name }}!</h2>
+<div class="dashboard-cards">
+    <div class="card">
+        <h3>Account Number</h3>
+        <p>{{ user.account_number }}</p>
+    </div>
+    <div class="card">
+        <h3>Total Balance</h3>
+        <p>Rp {{ "%.2f"|format(user.balance) }}</p>
+    </div>
+    <div class="card">
+        <h3>Reserved Balance</h3>
+        <p>Rp {{ "%.2f"|format(user.reserved_balance) }}</p>
+    </div>
+    <div class="card">
+        <h3>Available Balance</h3>
+        <p>Rp {{ "%.2f"|format(available_balance) }}</p>
+    </div>
+</div>
+<div class="quick-actions">
+    <a href="{{ url_for('deposit') }}" class="btn btn-primary">Deposit</a>
+    <a href="{{ url_for('withdraw') }}" class="btn btn-secondary">Withdraw</a>
+    <a href="{{ url_for('history') }}" class="btn btn-info">View History</a>
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}User Detail - NortBank Admin{% endblock %}
+
+{% block content %}
+<div class="section-header">
+    <h2>User Detail</h2>
+    <p>Review account activity and update status if needed.</p>
+</div>
+<div class="detail-grid">
+    <div class="detail-card">
+        <h3>{{ user.full_name }}</h3>
+        <p><strong>Username</strong>: {{ user.username }}</p>
+        <p><strong>Account Number</strong>: <span id="account-number">{{ user.account_number }}</span>
+            <button type="button" class="btn btn-outline" data-copy-target="account-number">Copy</button>
+        </p>
+        <p><strong>Status</strong>: {{ 'Active' if user.is_active else 'Inactive' }}</p>
+        <p><strong>Total Balance</strong>: {{ format_currency(user.balance) }}</p>
+        <p><strong>Reserved Balance</strong>: {{ format_currency(user.reserved_balance) }}</p>
+        <p><strong>Available</strong>: {{ format_currency(user.balance - user.reserved_balance) }}</p>
+        <form method="post" action="{{ url_for('admin_toggle_user_status', user_id=user.id) }}">
+            {{ form.hidden_tag() }}
+            <button type="submit" class="btn btn-warning">{{ 'Deactivate' if user.is_active else 'Activate' }}</button>
+        </form>
+    </div>
+    <div class="detail-card">
+        <h3>Recent Transactions</h3>
+        {% if transactions %}
+        <ul class="transaction-list">
+            {% for tx in transactions %}
+            <li>
+                <strong>{{ tx.type.title() }}</strong> {{ format_currency(tx.amount) }}
+                <span class="badge {{ status_badge(tx.status) }}">{{ tx.status.title() }}</span>
+                <div class="small-text">{{ tx.created_at }}</div>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>No transactions yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

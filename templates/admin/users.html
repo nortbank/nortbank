@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Users - NortBank Admin{% endblock %}
+
+{% block content %}
+<div class="section-header">
+    <h2>Users</h2>
+    <p>Active and inactive accounts in the system.</p>
+</div>
+<div class="table-card">
+    <table class="transaction-table">
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Full Name</th>
+                <th>Status</th>
+                <th>Balance</th>
+                <th>Reserved</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.username }}</td>
+                <td>{{ user.full_name }}</td>
+                <td class="status-{{ 'approved' if user.is_active else 'cancelled' }}">{{ 'Active' if user.is_active else 'Inactive' }}</td>
+                <td>{{ format_currency(user.balance) }}</td>
+                <td>{{ format_currency(user.reserved_balance) }}</td>
+                <td><a href="{{ url_for('admin_user_detail', user_id=user.id) }}" class="btn btn-secondary btn-sm">View</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

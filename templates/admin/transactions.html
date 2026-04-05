@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}All Transactions - NortBank{% endblock %}
+
+{% block content %}
+<h2>All Transactions</h2>
+{% if transactions %}
+<table class="transaction-table">
+    <thead>
+        <tr>
+            <th>User</th>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Note</th>
+            <th>Admin Note</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for trans in transactions %}
+        <tr>
+            <td>{{ trans.username }}</td>
+            <td>{{ trans.type.title() }}</td>
+            <td>Rp {{ "%.2f"|format(trans.amount) }}</td>
+            <td class="status-{{ trans.status }}">{{ trans.status.title() }}</td>
+            <td>{{ trans.created_at }}</td>
+            <td>{{ trans.note or '-' }}</td>
+            <td>{{ trans.admin_note or '-' }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No transactions.</p>
+{% endif %}
+{% endblock %}

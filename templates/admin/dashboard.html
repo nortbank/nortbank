@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - NortBank{% endblock %}
+
+{% block content %}
+<h2>Admin Dashboard</h2>
+<div class="dashboard-cards">
+    <div class="card">
+        <h3>Total Users</h3>
+        <p>{{ total_users }}</p>
+    </div>
+    <div class="card">
+        <h3>Pending Deposits</h3>
+        <p>{{ pending_deposits }}</p>
+    </div>
+    <div class="card">
+        <h3>Pending Withdraws</h3>
+        <p>{{ pending_withdraws }}</p>
+    </div>
+    <div class="card">
+        <h3>Total Balance</h3>
+        <p>Rp {{ "%.2f"|format(total_balance) }}</p>
+    </div>
+</div>
+{% endblock %}

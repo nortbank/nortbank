@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Deposits - NortBank{% endblock %}
+
+{% block content %}
+<h2>Deposit Requests</h2>
+{% if deposits %}
+<table class="transaction-table">
+    <thead>
+        <tr>
+            <th>User</th>
+            <th>Amount</th>
+            <th>Proof Reference</th>
+            <th>Note</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for dep in deposits %}
+        <tr>
+            <td>{{ dep.username }}</td>
+            <td>Rp {{ "%.2f"|format(dep.amount) }}</td>
+            <td>{{ dep.proof_reference }}</td>
+            <td>{{ dep.note or '-' }}</td>
+            <td class="status-{{ dep.status }}">{{ dep.status.title() }}</td>
+            <td>{{ dep.created_at }}</td>
+            <td>
+                {% if dep.status == 'pending' %}
+                <a href="{{ url_for('approve_deposit_route', trans_id=dep.id) }}" class="btn btn-success">Approve</a>
+                <a href="{{ url_for('reject_deposit_route', trans_id=dep.id) }}" class="btn btn-danger">Reject</a>
+                {% else %}
+                -
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No deposit requests.</p>
+{% endif %}
+{% endblock %}
